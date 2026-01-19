@@ -1,0 +1,50 @@
+{
+    "name": "supabase-keepalive",
+    "version": "0.1.0",
+    "description": "Backend-only Supabase keepalive client and CLI for Node.js.",
+    "type": "module",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": "./dist/index.js",
+        "./cli": "./dist/cli.js"
+    },
+    "bin": {
+        "supabase-keepalive": "bin/supabase-keepalive"
+    },
+    "files": [
+        "dist",
+        "bin",
+        "README.md",
+        "LICENSE"
+    ],
+    "scripts": {
+        "build": "tsc -p tsconfig.json",
+        "test": "echo \"No tests defined yet\" && exit 0"
+    },
+    "keywords": [
+        "supabase",
+        "keepalive",
+        "database",
+        "cli",
+        "cron"
+    ],
+    "author": "Bestbeedev",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Bestbeedev/supabase-keepalive-js.git"
+    },
+    "bugs": {
+        "url": "https://github.com/Bestbeedev/supabase-keepalive-js/issues"
+    },
+    "homepage": "https://github.com/Bestbeedev/supabase-keepalive-js#readme",
+    "license": "MIT",
+    "engines": {
+        "node": ">=18"
+    },
+    "sideEffects": false,
+    "devDependencies": {
+        "@types/node": "^25.0.9",
+        "typescript": "^5.9.3"
+    }
+}
