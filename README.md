@@ -121,11 +121,41 @@ supabase-keepalive ping \
   --timeout 5000
 ```
 
+### Autres commandes utiles
+
+- `supabase-keepalive show-sql`
+
+  Affiche le SQL complet pour créer la fonction RPC de keepalive (par défaut `keepalive_ping`) :
+
+  ```bash
+  node bin/supabase-keepalive show-sql
+  # ou, une fois publié :
+  npx supabase-keepalive show-sql
+  ```
+
+  Vous pouvez changer le nom de la fonction avec `--rpc-name` :
+
+  ```bash
+  npx supabase-keepalive show-sql --rpc-name my_keepalive_ping
+  ```
+
+- `supabase-keepalive doctor`
+
+  Vérifie que la RPC existe et répond correctement :
+
+  ```bash
+  SUPABASE_URL="https://xxxxx.supabase.co" \
+  SUPABASE_KEY="your-key" \
+  npx supabase-keepalive doctor --verbose
+  ```
+
+  En cas de succès, un message confirme que la fonction répond.
+  Si la fonction est manquante, la commande affiche un message explicite
+  avec le SQL à appliquer dans Supabase (ou vos migrations).
+
 ---
 
 ## Utilisation en code (bibliothèque)
-
-> API indicative — la signature finale sera implémentée dans `src/`.
 
 ```ts
 import { keepAlive } from "supabase-keepalive";
@@ -160,7 +190,7 @@ La bibliothèque :
 - `SUPABASE_URL` : URL de votre projet Supabase (`https://xxxxx.supabase.co`)
 - `SUPABASE_KEY` : clé API (`anon` ou `service_role`)
 
-### Flags CLI (cible, à implémenter)
+### Flags CLI
 
 - `--url`, `-u` : URL Supabase (prioritaire sur `SUPABASE_URL`)
 - `--key`, `-k` : clé API (prioritaire sur `SUPABASE_KEY`)
